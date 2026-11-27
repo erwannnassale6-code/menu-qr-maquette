@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Modifier un plat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+html{scroll-behavior:smooth}
+a{color:#C2410C}a:hover{color:#9A3412}
+button{font-family:inherit}
+
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #ECECE8; font-family: Inter, system-ui, sans-serif; color: #16181D">
+<div style="max-width: 480px; margin: 0 auto; min-height: 100vh; background: #F7F7F5; display: flex; flex-direction: column">
+
+<header style="padding: 8px 12px; background: #FFFFFF; border-bottom: 1px solid #EEEEEA; display: flex; align-items: center; gap: 4px">
+<a href="gerant-menu.html" aria-label="Retour à mon menu" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: #16181D; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></a>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 20px; font-weight: 700; color: #16181D">Modifier le plat</h1>
+</header>
+
+<main style="padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+
+<section aria-label="Photo du plat" style="padding: 16px; background: #FFFFFF; border: 1px solid #EEEEEA; border-radius: 16px; display: flex; align-items: center; gap: 16px">
+<div style="width: 96px; height: 96px; flex-shrink: 0; border-radius: 12px; background: #EFEDE8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #5F6368">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+<span style="font-size: 11px">Photo</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0">
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #D6D6D1; border-radius: 12px; background: #FFFFFF; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Changer la photo</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5F6368">Prise avec votre téléphone, allégée automatiquement.</p>
+</div>
+</section>
+
+<section aria-label="Informations du plat" style="padding: 16px; background: #FFFFFF; border: 1px solid #EEEEEA; border-radius: 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="nom-plat" style="font-size: 14px; font-weight: 600; color: #16181D">Nom du plat</label>
+<input id="nom-plat" type="text" value="Kedjenou de poulet" style="min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #CFCFCA; border-radius: 12px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 16px; color: #16181D">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="desc-plat" style="font-size: 14px; font-weight: 600; color: #16181D">Description</label>
+<textarea id="desc-plat" rows="3" style="box-sizing: border-box; padding: 12px 14px; border: 1px solid #CFCFCA; border-radius: 12px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.45; color: #16181D; resize: none">Poulet mijoté à l'étouffée avec tomate, oignon et piment, servi avec attiéké ou riz</textarea>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="prix-plat" style="font-size: 14px; font-weight: 600; color: #16181D">Prix</label>
+<div style="display: flex; gap: 8px">
+<input id="prix-plat" type="text" value="4 000" style="flex: 1; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #CFCFCA; border-radius: 12px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 16px; color: #16181D">
+<span style="min-height: 48px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; border: 1px solid #CFCFCA; border-radius: 12px; background: #F7F7F5; font-size: 16px; color: #16181D">FCFA</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="cat-plat" style="font-size: 14px; font-weight: 600; color: #16181D">Catégorie</label>
+<select id="cat-plat" style="min-height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #CFCFCA; border-radius: 12px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 16px; color: #16181D">
+<option>Sauces &amp; foutou</option>
+<option>Garba &amp; attiéké</option>
+<option>Grillades</option>
+<option>Boissons</option>
+<option>Desserts</option>
+</select>
+</div>
+</section>
+
+<section aria-label="Affichage sur le menu" style="background: #FFFFFF; border: 1px solid #EEEEEA; border-radius: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 8px 12px 16px; border-bottom: 1px solid #F2F2EF">
+<div style="min-width: 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #16181D">Disponible</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #5F6368">Désactivez quand le plat est épuisé.</p>
+</div>
+<button type="button" role="switch" aria-checked="true" aria-label="Disponible" data-interrupteur="dispo" style="width: 64px; height: 44px; flex-shrink: 0; padding: 0; display: flex; align-items: center; justify-content: center; border: none; background: transparent; cursor: pointer">
+<span style="width: 48px; height: 28px; box-sizing: border-box; padding: 3px; border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; background: #15803D"><span style="width: 22px; height: 22px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.25)"></span></span>
+</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 8px 12px 16px">
+<div style="min-width: 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #16181D">Plat du jour</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #5F6368">Affiché avec un badge sur le menu.</p>
+</div>
+<button type="button" role="switch" aria-checked="true" aria-label="Plat du jour" data-interrupteur="jour" style="width: 64px; height: 44px; flex-shrink: 0; padding: 0; display: flex; align-items: center; justify-content: center; border: none; background: transparent; cursor: pointer">
+<span style="width: 48px; height: 28px; box-sizing: border-box; padding: 3px; border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; background: #C2410C"><span style="width: 22px; height: 22px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.25)"></span></span>
+</button>
+</div>
+</section>
+
+<a href="gerant-menu.html" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #16181D; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Enregistrer</a>
+
+<button type="button" style="min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; background: transparent; color: #B91C1C; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg><span>Supprimer le plat</span></button>
+
+</main>
+</div>
+</div>
+<script>
+var actives = { dispo: '#15803D', jour: '#C2410C' };
+document.querySelectorAll('[data-interrupteur]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var on = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    var piste = b.firstElementChild;
+    piste.style.justifyContent = on ? 'flex-end' : 'flex-start';
+    piste.style.background = on ? actives[b.getAttribute('data-interrupteur')] : '#6B7280';
+  });
+});
+</script>
+</body>
+</html>
