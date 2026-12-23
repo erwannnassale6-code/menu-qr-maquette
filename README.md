@@ -1,18 +1,90 @@
-# Menu QR : maquette de démonstration
+# Menu QR · prototype fonctionnel
 
-Site statique de démonstration d'un menu digital par QR code pour les restaurants d'Abidjan.
+Menu digital par QR code pour les restaurants, maquis, bars et lounges d'Abidjan.
+Ce dépôt contient un **prototype qui fonctionne de bout en bout** : il sert à montrer le produit
+aux gérants et de point de départ aux développeurs de la V1.
 
-| Page | Contenu |
+**En ligne :** https://menu-qr-maquette.vercel.app
+
+| Adresse | Ce qu'on y voit |
 | --- | --- |
-| `index.html` | Menu public, tel que le client le voit après avoir scanné le QR code |
-| `inscription.html` | Inscription du gérant |
-| `gerant-menu.html` | Mon menu |
-| `gerant-plat.html` | Modifier un plat |
-| `gerant-disponibilite.html` | Disponibilité des plats (interrupteurs fonctionnels) |
-| `gerant-qr.html` | Mon QR code |
-| `gerant-statistiques.html` | Statistiques (données d'exemple) |
-| `affichette.html` | Affichette de table A6, imprimable |
+| `/` | Présentation du produit, les 4 styles, accès à la démo |
+| `/m/chez-tantie-awa` | Menu public du restaurant de démonstration |
+| `/m/chez-tantie-awa?style=lounge` | Essai d'un autre style sans rien modifier (`maquis`, `lounge`, `bistro`, `street`) |
+| `/r/TA7K2Q` | Adresse fixe du QR code, qui redirige vers le menu |
+| `/connexion?demo=1` | Ouvre directement l'espace gérant de démonstration |
+| `/gerant` | Espace gérant : menu, disponibilité, style, QR code, statistiques |
+| `/affichette` | Affichette A6 à imprimer pour les tables |
 
-Le restaurant « Chez Tantie Awa », ses plats et ses prix sont fictifs. Aucune base de données : tout est en HTML, CSS et un peu de JavaScript.
+## Ce que fait le prototype
 
-Déploiement : importer ce dépôt dans Vercel, sans réglage particulier.
+- **Menu public** : catégories, plats, prix en FCFA, photos, plat du jour, plat épuisé grisé,
+  statut Ouvert / Fermé calculé dans le navigateur (heure d'Abidjan, plages après minuit gérées),
+  boutons Appeler et WhatsApp.
+- **Personnalisation du style par chaque restaurant** : 4 thèmes (Maquis, Lounge, Bistro, Street),
+  4 couleurs par thème (choisies pour garder un contraste lisible), 5 polices de titres,
+  3 affichages (liste, cartes, grille), photos activables, logo et photo de couverture,
+  avec aperçu en direct.
+- **Espace gérant** : inscription, connexion, ajout / modification / suppression / tri des plats et
+  catégories, interrupteurs Disponible et Plat du jour, publication du menu, QR code (PNG et SVG),
+  affichette imprimable, statistiques de consultation, informations et horaires.
+
+## Limites du prototype
+
+- **Pas de serveur** : les données sont gardées dans le navigateur (`localStorage`).
+  Un menu créé sur un téléphone n'est visible que sur ce téléphone. Le restaurant de démonstration,
+  lui, est recréé dans chaque navigateur, donc son QR code fonctionne partout.
+- **Pas de vraie authentification** : le mot de passe n'est ni vérifié ni enregistré.
+- **Photos** stockées en data URL (quelques Mo maximum au total).
+- **Horaires** identiques tous les jours (la V1 prévoit des plages par jour).
+- **Pas d'administration** ni d'abonnements (prévus dans la V1).
+
+## Architecture
+
+- Vite, React 18, TypeScript strict, React Router. Aucune dépendance d'interface :
+  le CSS est écrit à la main (`src/styles`).
+- Polices hébergées avec le site (`@fontsource`, sous-ensemble latin) : pas d'appel à Google Fonts.
+- **Toute lecture et écriture passe par `src/donnees/depot.ts`**, une interface (`Depot`).
+  Les écrans ne connaissent que cette interface.
+
+```
+src/
+  donnees/
+    depot.ts          contrat de la couche de données (à garder)
+    stockageLocal.ts  implémentation du prototype (localStorage)
+    demo.ts           restaurant de démonstration
+    hooks.ts          useRequete : lit le dépôt et relit à chaque changement
+  composants/
+    MenuPublic.tsx    le menu client, partagé par la page publique et l'aperçu
+    EspaceGerant.tsx  mise en page, navigation, messages, protection des pages
+  pages/              écrans publics et écrans du gérant
+  themes.ts           définition des 4 thèmes, couleurs et polices proposées
+  styles/menu.css     thèmes du menu (variables CSS)
+  styles/app.css      espace gérant et pages d'accueil
+```
+
+## Passer à la V1 avec Supabase
+
+1. Créer les tables du plan de la V1 : `restaurants`, `categories`, `plats`, `abonnements`,
+   `consultations`, `profiles`. Les types de `src/types.ts` en sont le reflet ; l'apparence d'un
+   restaurant peut être une colonne `apparence jsonb` (thème, accent, police, affichage, photos,
+   logo_url, couverture_url).
+2. Écrire `src/donnees/depotSupabase.ts` qui implémente l'interface `Depot`, puis changer l'export
+   en bas de `depot.ts`. Aucun écran n'a besoin de changer.
+3. Reproduire en RLS les contrôles faits dans `stockageLocal.ts` : lecture publique des seuls menus
+   publiés, écriture réservée au propriétaire, ordre et rattachement des plats à une catégorie du
+   même restaurant.
+4. Remplacer les data URL par Supabase Storage (`compresserImage` produit déjà une image réduite).
+5. Le compteur de consultations devient une route serveur avec limite par adresse IP ; le cookie de
+   6 heures fait le dédoublonnage.
+
+## Lancer en local
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # vérification TypeScript + build de production
+```
+
+Vercel lit `vercel.json` : build Vite, dossier `dist`, et toutes les adresses renvoyées vers
+`index.html` (navigation côté navigateur).

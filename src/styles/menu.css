@@ -1,0 +1,1087 @@
+/* =====================================================================
+   Menu public : base commune + 4 thèmes (maquis, lounge, bistro, street)
+   + 3 affichages (liste, cartes, grille). Les couleurs passent par des
+   variables : un restaurant change de style sans toucher au HTML.
+   ===================================================================== */
+
+.mq {
+  /* Thème Maquis par défaut */
+  --fond: #fff7ed;
+  --surface: #ffffff;
+  --texte: #1c1917;
+  --doux: #6b5b4e;
+  --trait: #f1dfcb;
+  --trait-fort: #e3c9ae;
+  --sur-accent: #ffffff;
+  --focus: #1c1917;
+  --police-texte: 'DM Sans', system-ui, sans-serif;
+  --rayon: 18px;
+  --rayon-photo: 14px;
+
+  min-height: 100%;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mq *,
+.mq *::before,
+.mq *::after {
+  box-sizing: border-box;
+}
+
+.mq a:focus-visible,
+.mq button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- En-tête ---------- */
+
+.mq-entete {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 20px 60px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.mq-couverture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avec-couverture .mq-entete::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.25) 0%, rgb(0 0 0 / 0.68) 100%);
+}
+
+.mq-motif {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 4 40 22 22 40 4 22z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M22 14 30 22 22 30 14 22z' fill='%23fff'/%3E%3C/svg%3E");
+  background-size: 44px 44px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+
+.avec-couverture .mq-motif {
+  display: none;
+}
+
+.mq-entete-int {
+  position: relative;
+  z-index: 1;
+}
+
+.mq-logo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 3px solid rgb(255 255 255 / 0.55);
+  background: var(--fond);
+  color: var(--accent-fonce);
+  font-family: var(--police-titre), var(--police-texte);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.mq-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mq-surtitre {
+  margin: 18px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mq-nom {
+  margin: 4px 0 0;
+  font-family: var(--police-titre), var(--police-texte);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.mq-ornement {
+  display: none;
+}
+
+.mq-statut {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.22);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.mq-point {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #fca5a5;
+}
+
+.est-ouvert .mq-point {
+  background: #86efac;
+}
+
+.mq-horaires {
+  font-weight: 400;
+  opacity: 0.92;
+}
+
+/* ---------- Boutons Appeler / WhatsApp ---------- */
+
+.mq-actions {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: -28px 16px 0;
+}
+
+.mq-bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgb(28 25 23 / 0.12);
+}
+
+/* ---------- Barre des catégories ---------- */
+
+.mq-nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 16px 0 10px;
+  background: var(--fond);
+}
+
+.mq-nav-int {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 16px;
+  scrollbar-width: none;
+}
+
+.mq-nav-int::-webkit-scrollbar {
+  display: none;
+}
+
+.mq-nav a {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.mq-nav a.est-active {
+  border-color: var(--texte);
+  background: var(--texte);
+  color: var(--fond);
+}
+
+/* ---------- Sections et plats ---------- */
+
+.mq-contenu {
+  padding-bottom: 8px;
+}
+
+.mq-section {
+  padding: 18px 16px 6px;
+  scroll-margin-top: 76px;
+}
+
+.mq-section-titre {
+  margin: 0 0 14px;
+  font-family: var(--police-titre), var(--police-texte);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.mq-section-titre::after {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.mq-plats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mq-plat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+
+.mq-plat.est-du-jour {
+  border: 2px solid var(--accent);
+}
+
+.mq-photo {
+  display: block;
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  order: 2;
+  border-radius: var(--rayon-photo);
+  object-fit: cover;
+  background: var(--accent-doux);
+}
+
+.mq-photo-vide {
+  display: grid;
+  place-items: center;
+  color: var(--accent-fonce);
+  font-family: var(--police-titre), var(--police-texte);
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.mq-plat-corps {
+  flex: 1;
+  min-width: 0;
+}
+
+.mq-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.mq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mq-badge-jour {
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+
+.mq-badge-epuise {
+  background: #efede9;
+  color: #4b5058;
+}
+
+.mq-plat-ligne {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mq-plat-nom {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mq-pointilles {
+  display: none;
+}
+
+.mq-prix {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-doux);
+  color: var(--accent-fonce);
+  font-size: 14.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mq-plat-desc {
+  margin: 6px 0 0;
+  color: var(--doux);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mq-plat.est-epuise .mq-plat-nom,
+.mq-plat.est-epuise .mq-plat-desc {
+  color: var(--doux);
+}
+
+.mq-plat.est-epuise .mq-prix {
+  text-decoration: line-through;
+}
+
+.mq-plat.est-epuise .mq-photo {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.mq-vide {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--doux);
+}
+
+/* ---------- Pied de page ---------- */
+
+.mq-pied {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 28px 20px 44px;
+  border-top: 1px solid var(--trait);
+  color: var(--doux);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.mq-pied p {
+  margin: 0;
+}
+
+.mq-pied strong {
+  color: var(--texte);
+}
+
+.mq-lien-creer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 18px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 999px;
+  color: var(--texte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- Affichages ---------- */
+
+.sans-photos .mq-photo,
+.aff-liste .mq-photo-vide {
+  display: none;
+}
+
+.aff-cartes .mq-plat {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.aff-cartes .mq-photo {
+  order: 0;
+  width: 100%;
+  height: 200px;
+  border-radius: 0;
+}
+
+.aff-cartes .mq-plat-corps {
+  padding: 14px 16px 16px;
+}
+
+.aff-grille .mq-plats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.aff-grille .mq-plat {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 10px;
+}
+
+.aff-grille .mq-photo {
+  order: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+/* Sans photo, la vignette lettre reste discrète pour ne pas écraser le plat. */
+.aff-grille .mq-photo-vide {
+  aspect-ratio: 16 / 9;
+  font-size: 28px;
+}
+
+.aff-cartes .mq-photo-vide {
+  height: 96px;
+}
+
+.aff-grille .mq-plat-ligne {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.aff-grille .mq-plat-nom {
+  font-size: 15.5px;
+}
+
+.aff-grille .mq-plat-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 13.5px;
+}
+
+/* =====================================================================
+   Thème LOUNGE : sombre, centré, typographie raffinée
+   ===================================================================== */
+
+.theme-lounge {
+  --fond: #0e0d0b;
+  --surface: #1a1815;
+  --texte: #f5f0e6;
+  --doux: #b8b0a2;
+  --trait: #2e2a24;
+  --trait-fort: #4a443a;
+  --sur-accent: #0e0d0b;
+  --focus: var(--accent);
+  --police-texte: 'Montserrat', system-ui, sans-serif;
+  --rayon: 6px;
+  --rayon-photo: 999px;
+  font-size: 15px;
+}
+
+.theme-lounge .mq-entete {
+  padding: 52px 24px 30px;
+  background: var(--fond);
+  color: var(--texte);
+  text-align: center;
+}
+
+.theme-lounge .mq-motif {
+  display: none;
+}
+
+.theme-lounge .mq-logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.theme-lounge .mq-surtitre {
+  margin-top: 22px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+
+.theme-lounge .mq-nom {
+  margin-top: 10px;
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.theme-lounge .mq-ornement,
+.theme-bistro .mq-ornement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.theme-lounge .mq-ornement::before,
+.theme-lounge .mq-ornement::after,
+.theme-bistro .mq-ornement::before,
+.theme-bistro .mq-ornement::after {
+  content: '';
+  width: 56px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.theme-lounge .mq-ornement span,
+.theme-bistro .mq-ornement span {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.theme-lounge .mq-statut {
+  justify-content: center;
+  margin-top: 18px;
+  padding: 0;
+  background: none;
+  color: var(--doux);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-lounge .est-ouvert .mq-point {
+  background: var(--accent);
+}
+
+.theme-lounge .mq-actions {
+  margin: 0;
+  padding: 0 24px 8px;
+}
+
+.theme-lounge .mq-bouton {
+  min-height: 48px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texte);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+.theme-lounge .mq-nav {
+  padding: 4px 0 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.theme-lounge .mq-nav-int {
+  gap: 4px;
+}
+
+.theme-lounge .mq-nav a {
+  min-height: 50px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--doux);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.theme-lounge .mq-nav a.est-active {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.theme-lounge .mq-section,
+.theme-bistro .mq-section {
+  padding: 34px 24px 4px;
+}
+
+.theme-lounge .mq-section-titre,
+.theme-bistro .mq-section-titre {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.theme-lounge .mq-section-titre::before,
+.theme-lounge .mq-section-titre::after,
+.theme-bistro .mq-section-titre::before,
+.theme-bistro .mq-section-titre::after {
+  content: '';
+  flex: 1;
+  width: auto;
+  height: 1px;
+  margin: 0;
+  border-radius: 0;
+  background: var(--trait-fort);
+}
+
+.theme-lounge .mq-section-titre {
+  font-size: 33px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Liste : lignes sans cadre, points de conduite jusqu'au prix */
+.theme-lounge.aff-liste .mq-plats,
+.theme-bistro.aff-liste .mq-plats {
+  gap: 0;
+}
+
+.theme-lounge.aff-liste .mq-plat,
+.theme-bistro.aff-liste .mq-plat {
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--trait);
+  border-radius: 0;
+  background: transparent;
+}
+
+.theme-lounge.aff-liste .mq-plat:last-child,
+.theme-bistro.aff-liste .mq-plat:last-child {
+  border-bottom: 0;
+}
+
+.theme-lounge.aff-liste .mq-photo,
+.theme-bistro.aff-liste .mq-photo {
+  order: -1;
+  width: 64px;
+  height: 64px;
+}
+
+.theme-lounge .mq-plat-nom {
+  font-family: var(--police-titre), serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.theme-lounge .mq-pointilles,
+.theme-bistro .mq-pointilles {
+  display: block;
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted var(--trait-fort);
+  transform: translateY(-5px);
+}
+
+.theme-lounge .mq-prix {
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.theme-lounge .mq-plat-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.theme-lounge .mq-plat.est-du-jour {
+  border-color: var(--trait);
+}
+
+.theme-lounge.aff-liste .mq-plat.est-du-jour {
+  border-width: 0 0 1px;
+}
+
+.theme-lounge .mq-badge-jour,
+.theme-bistro .mq-badge-jour {
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-lounge .mq-badge-jour {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.theme-lounge .mq-badge-epuise {
+  background: var(--trait);
+  color: #d6cfc2;
+}
+
+.theme-lounge .mq-plat.est-epuise .mq-plat-nom {
+  color: #8c8478;
+  text-decoration: line-through;
+}
+
+.theme-lounge .mq-photo-vide {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.theme-lounge .mq-lien-creer {
+  border-radius: 999px;
+}
+
+/* =====================================================================
+   Thème BISTRO : clair, encadré, façon carte imprimée
+   ===================================================================== */
+
+.theme-bistro {
+  --fond: #fbf8f1;
+  --surface: #ffffff;
+  --texte: #1f1a17;
+  --doux: #6b5e55;
+  --trait: #e6ddcf;
+  --trait-fort: #cbbba5;
+  --sur-accent: #ffffff;
+  --focus: var(--accent);
+  --police-texte: 'Karla', system-ui, sans-serif;
+  --rayon: 8px;
+  --rayon-photo: 6px;
+}
+
+.theme-bistro .mq-entete {
+  padding: 26px 18px 22px;
+  background: var(--fond);
+  color: var(--texte);
+  text-align: center;
+}
+
+.avec-couverture.theme-bistro .mq-entete,
+.avec-couverture.theme-lounge .mq-entete {
+  color: #ffffff;
+}
+
+.theme-bistro .mq-motif {
+  display: none;
+}
+
+.theme-bistro .mq-entete-int {
+  padding: 30px 16px 24px;
+  border: 1px solid var(--trait-fort);
+  outline: 1px solid var(--trait-fort);
+  outline-offset: 5px;
+  background: var(--surface);
+}
+
+.avec-couverture.theme-bistro .mq-entete-int {
+  background: rgb(255 255 255 / 0.94);
+  color: var(--texte);
+}
+
+.theme-bistro .mq-logo {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto;
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.theme-bistro .mq-surtitre {
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+}
+
+.theme-bistro .mq-nom {
+  margin-top: 8px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.theme-bistro .mq-statut {
+  justify-content: center;
+  margin-top: 14px;
+  padding: 0;
+  background: none;
+  color: var(--doux);
+  font-size: 13.5px;
+}
+
+.theme-bistro .mq-actions {
+  margin: 4px 0 0;
+  padding: 0 18px;
+}
+
+.theme-bistro .mq-bouton {
+  min-height: 48px;
+  border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon);
+  box-shadow: none;
+}
+
+.theme-bistro .mq-nav {
+  margin-top: 14px;
+  padding: 0;
+  border-top: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+}
+
+.theme-bistro .mq-nav a {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--doux);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.theme-bistro .mq-nav a.est-active {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.theme-bistro .mq-section-titre {
+  color: var(--accent);
+  font-size: 25px;
+  font-variant: small-caps;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.theme-bistro .mq-plat-nom {
+  font-size: 16.5px;
+}
+
+.theme-bistro .mq-prix {
+  padding: 0;
+  background: none;
+  color: var(--texte);
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.theme-bistro .mq-plat-desc {
+  font-style: italic;
+}
+
+.theme-bistro.aff-liste .mq-plat {
+  border-bottom-style: dashed;
+}
+
+.theme-bistro .mq-plat.est-du-jour {
+  border-color: var(--accent);
+}
+
+.theme-bistro.aff-liste .mq-plat.est-du-jour {
+  border-width: 0 0 1px;
+  border-color: var(--trait);
+}
+
+.theme-bistro .mq-photo-vide {
+  color: var(--accent);
+}
+
+.theme-bistro .mq-lien-creer {
+  border-radius: var(--rayon);
+}
+
+/* =====================================================================
+   Thème STREET : couleurs franches, contours noirs, ombres décalées
+   ===================================================================== */
+
+.theme-street {
+  --fond: #ffffff;
+  --surface: #ffffff;
+  --texte: #111111;
+  --doux: #4b4b4b;
+  --trait: #111111;
+  --trait-fort: #111111;
+  --sur-accent: #111111;
+  --focus: #111111;
+  --police-texte: 'Space Grotesk', system-ui, sans-serif;
+  --rayon: 16px;
+  --rayon-photo: 10px;
+}
+
+.theme-street .mq-entete {
+  padding: 28px 18px 58px;
+  border-bottom: 3px solid #111111;
+  color: #111111;
+}
+
+.avec-couverture.theme-street .mq-entete {
+  color: #ffffff;
+}
+
+.theme-street .mq-motif {
+  opacity: 0.18;
+  background-image: radial-gradient(#111111 1.6px, transparent 1.8px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(200deg, #000 0%, transparent 60%);
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 60%);
+}
+
+.theme-street .mq-logo {
+  border: 0;
+  border-radius: 14px;
+  background: #111111;
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.theme-street .mq-nom {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.theme-street .mq-statut {
+  background: #111111;
+  color: #ffffff;
+}
+
+.theme-street .est-ouvert .mq-point {
+  background: var(--accent);
+}
+
+.theme-street .mq-bouton {
+  border: 2px solid #111111;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.theme-street .mq-nav {
+  padding-top: 18px;
+  border-bottom: 2px solid #111111;
+}
+
+.theme-street .mq-nav a {
+  border: 2px solid #111111;
+}
+
+.theme-street .mq-nav a.est-active {
+  border-color: #111111;
+  background: #111111;
+  color: var(--accent);
+}
+
+.theme-street .mq-section-titre {
+  display: inline-block;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  box-shadow: inset 0 -11px 0 var(--accent);
+}
+
+.theme-street .mq-section-titre::after {
+  display: none;
+}
+
+.theme-street .mq-plat {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.theme-street .mq-plat.est-du-jour {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 var(--accent), 4px 4px 0 2px #111111;
+}
+
+.theme-street .mq-photo {
+  border: 2px solid #111111;
+}
+
+.theme-street.aff-cartes .mq-photo {
+  border-width: 0 0 2px;
+}
+
+.theme-street .mq-prix {
+  border: 2px solid #111111;
+  background: var(--accent);
+  color: #111111;
+}
+
+.theme-street .mq-photo-vide {
+  color: #111111;
+  font-size: 40px;
+}
+
+.theme-street .mq-badge-jour {
+  background: #111111;
+  color: var(--accent);
+}
+
+.theme-street .mq-lien-creer {
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+}
+
+/* ---------- Mouvements réduits ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.mq) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq * {
+    transition: none !important;
+  }
+}
