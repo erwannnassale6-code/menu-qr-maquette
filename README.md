@@ -88,3 +88,8 @@ npm run build    # vérification TypeScript + build de production
 
 Vercel lit `vercel.json` : build Vite, dossier `dist`, et toutes les adresses renvoyées vers
 `index.html` (navigation côté navigateur).
+
+## Numéro de la démo
+
+« Appeler » et « WhatsApp » utilisent la variable `VITE_TELEPHONE_DEMO` (10 chiffres), à régler dans Vercel, Settings > Environment Variables.
+Sans elle, la démo garde un numéro fictif. Elle est lue à la construction : après un changement, il faut redéployer. Ne jamais écrire le numéro dans le code, le dépôt est public.
