@@ -15,7 +15,7 @@ import type {
   Restaurant,
 } from '../types';
 import type { Depot } from './depot';
-import { creerBaseDemo, type BaseDonnees } from './demo';
+import { CODE_DEMO, creerBaseDemo, TELEPHONE_DEMO, TELEPHONE_FICTIF, type BaseDonnees } from './demo';
 import { apparenceDuTheme, THEMES } from '../themes';
 import { jourAbidjan, nouveauCodeQr, nouvelId, slugifier } from '../outils/format';
 import { erreurNomCategorie, erreursPlat, SLUGS_INTERDITS } from '../outils/validation';
@@ -28,12 +28,20 @@ let cache: BaseDonnees | null = null;
 let versionCourante = 0;
 const abonnes = new Set<() => void>();
 
+/** Une démo déjà ouverte dans ce navigateur garde l'ancien numéro fictif : on le remplace. */
+function actualiserNumeroDemo(base: BaseDonnees): BaseDonnees {
+  const demo = base.restaurants.find((r) => r.codeQr === CODE_DEMO);
+  if (demo?.telephone === TELEPHONE_FICTIF) demo.telephone = TELEPHONE_DEMO;
+  if (demo?.whatsapp === TELEPHONE_FICTIF) demo.whatsapp = TELEPHONE_DEMO;
+  return base;
+}
+
 function lire(): BaseDonnees {
   if (cache) return cache;
   try {
     const brut = localStorage.getItem(CLE);
     const base = brut ? (JSON.parse(brut) as BaseDonnees) : null;
-    cache = base && base.version === 1 ? base : creerBaseDemo();
+    cache = base && base.version === 1 ? actualiserNumeroDemo(base) : creerBaseDemo();
   } catch {
     cache = creerBaseDemo();
   }

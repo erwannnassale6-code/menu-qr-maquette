@@ -56,11 +56,9 @@ export function Accueil() {
               </Link>
             </div>
           </div>
-          {demo.donnees && (
-            <div className="acc-telephone">
-              <ApercuTelephone menu={demo.donnees} libelle="Aperçu du menu de Chez Tantie Awa" />
-            </div>
-          )}
+          <div className="acc-telephone">
+            {demo.donnees && <ApercuTelephone menu={demo.donnees} libelle="Aperçu du menu de Chez Tantie Awa" />}
+          </div>
         </section>
 
         <h2 className="acc-section-titre">4 styles au choix, à vos couleurs</h2>

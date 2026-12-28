@@ -182,6 +182,12 @@
   box-shadow: 0 8px 22px rgb(28 25 23 / 0.12);
 }
 
+/* L'ombre des boutons n'est pas coupée par la barre des catégories. */
+.theme-maquis .mq-actions,
+.theme-street .mq-actions {
+  margin-bottom: 12px;
+}
+
 /* ---------- Barre des catégories ---------- */
 
 .mq-nav {
@@ -368,10 +374,6 @@
 .mq-plat.est-epuise .mq-plat-nom,
 .mq-plat.est-epuise .mq-plat-desc {
   color: var(--doux);
-}
-
-.mq-plat.est-epuise .mq-prix {
-  text-decoration: line-through;
 }
 
 .mq-plat.est-epuise .mq-photo {

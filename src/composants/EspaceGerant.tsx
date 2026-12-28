@@ -7,6 +7,8 @@ import { Icone, type NomIcone } from './Icone';
 import { Chargement } from './Elements';
 
 interface Annonce {
+  /** Change à chaque message, pour rejouer l'animation. */
+  id: number;
   texte: string;
   erreur?: boolean;
 }
@@ -61,7 +63,7 @@ export function EspaceGerant() {
     return () => window.clearTimeout(minuteur);
   }, [annonce]);
 
-  const annoncer = useCallback((texte: string, erreur?: boolean) => setAnnonce({ texte, erreur }), []);
+  const annoncer = useCallback((texte: string, erreur?: boolean) => setAnnonce({ id: Date.now(), texte, erreur }), []);
 
   if (session.chargement) return <Chargement />;
   if (!session.donnees) return <Navigate to={`/connexion?suite=${encodeURIComponent(lieu.pathname)}`} replace />;
@@ -86,7 +88,7 @@ export function EspaceGerant() {
         </nav>
         <div aria-live="polite" role="status">
           {annonce && (
-            <p className={`g-annonce${annonce.erreur ? ' est-erreur' : ''}`}>
+            <p key={annonce.id} className={`g-annonce${annonce.erreur ? ' est-erreur' : ''}`}>
               <Icone nom={annonce.erreur ? 'info' : 'coche'} taille={18} />
               {annonce.texte}
             </p>

@@ -47,7 +47,11 @@ export function GerantApparence() {
           </Link>
         }
       />
-      <div className="g-contenu">
+      <div className="g-contenu g-reglages-style">
+        <section className="g-apercu-colle" aria-label="Aperçu en direct">
+          <ApercuTelephone menu={menu} libelle="Aperçu de votre menu avec ce style" compact />
+        </section>
+
         <fieldset className="g-champ">
           <legend className="g-legende" style={{ marginBottom: 8 }}>
             Style
@@ -62,13 +66,6 @@ export function GerantApparence() {
             ))}
           </div>
         </fieldset>
-
-        <section aria-label="Aperçu en direct">
-          <h2 className="g-section-titre" style={{ marginBottom: 10 }}>
-            Aperçu en direct
-          </h2>
-          <ApercuTelephone menu={menu} libelle="Aperçu de votre menu avec ce style" />
-        </section>
 
         <fieldset className="g-champ">
           <legend className="g-legende" style={{ marginBottom: 8 }}>

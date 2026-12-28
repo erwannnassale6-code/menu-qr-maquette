@@ -2,11 +2,14 @@
 
 import type { Categorie, Compte, Plat, Restaurant } from '../types';
 import { apparenceDuTheme } from '../themes';
-import { jourAbidjan } from '../outils/format';
+import { jourAbidjan, telephoneIvoirien } from '../outils/format';
 
 export const EMAIL_DEMO = 'demo@exemple.com';
 export const SLUG_DEMO = 'chez-tantie-awa';
 export const CODE_DEMO = 'TA7K2Q';
+export const TELEPHONE_FICTIF = '+2250700000000';
+/** Numéro joint par « Appeler » et « WhatsApp » : réglé par VITE_TELEPHONE_DEMO, jamais écrit dans le code public. */
+export const TELEPHONE_DEMO = telephoneIvoirien(import.meta.env.VITE_TELEPHONE_DEMO ?? '') ?? TELEPHONE_FICTIF;
 
 export interface BaseDonnees {
   version: 1;
@@ -83,8 +86,8 @@ export function creerBaseDemo(): BaseDonnees {
     nom: 'Chez Tantie Awa',
     type: 'Maquis',
     quartier: 'Cocody, Angré',
-    telephone: '+2250700000000',
-    whatsapp: '+2250700000000',
+    telephone: TELEPHONE_DEMO,
+    whatsapp: TELEPHONE_DEMO,
     horaires: [{ ouverture: '11:00', fermeture: '23:00' }],
     estPublie: true,
     apparence: apparenceDuTheme('maquis'),

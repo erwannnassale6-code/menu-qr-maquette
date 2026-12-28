@@ -113,6 +113,7 @@ a {
 }
 
 .g-bandeau {
+  margin: 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -498,8 +499,10 @@ fieldset.g-champ {
   text-decoration: none;
 }
 
-a.g-ligne-plat:hover {
-  background: #faf9f7;
+@media (hover: hover) {
+  a.g-ligne-plat:hover {
+    background: #faf9f7;
+  }
 }
 
 .g-vignette {
@@ -1061,6 +1064,13 @@ a.g-ligne-plat:hover {
   font-size: 9pt;
 }
 
+/* Sur téléphone, l'affichette est réduite à l'écran ; l'impression reste en A6. */
+@media screen and (max-width: 440px) {
+  .affichette {
+    zoom: 0.8;
+  }
+}
+
 @page {
   size: 105mm 148mm;
   margin: 0;
@@ -1161,9 +1171,11 @@ a.g-ligne-plat:hover {
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.acc-style:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgb(22 24 29 / 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .acc-style:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgb(22 24 29 / 0.08);
+  }
 }
 
 .acc-style .g-theme-vignette {
@@ -1233,6 +1245,7 @@ a.g-ligne-plat:hover {
 }
 
 .acc-telephone {
+  min-height: 600px;
   width: 100%;
   min-width: 0;
 }
@@ -1303,4 +1316,36 @@ a.g-ligne-plat:hover {
 /* L'aperçu affiche le menu à la largeur d'un vrai téléphone (390 px), réduit pour tenir dans le cadre. */
 .g-telephone-ecran > .mq {
   zoom: 0.82;
+}
+
+/* Écran Style : l'aperçu reste collé en haut pendant les réglages. */
+.g-apercu-colle {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: -16px -16px 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--g-trait);
+  background: var(--g-fond);
+}
+
+.g-reglages-style button,
+.g-reglages-style select {
+  scroll-margin-top: min(320px, 44vh);
+}
+
+.g-telephone.est-compact {
+  width: 211px;
+  height: min(280px, 38vh);
+  border-width: 8px;
+  border-radius: 26px;
+  box-shadow: none;
+}
+
+.est-compact .g-telephone-ecran {
+  border-radius: 18px;
+}
+
+.est-compact .g-telephone-ecran > .mq {
+  zoom: 0.5;
 }

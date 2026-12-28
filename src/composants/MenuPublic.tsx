@@ -30,6 +30,21 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
   );
   const [active, setActive] = useState<string | null>(sections[0]?.id ?? null);
   const racine = useRef<HTMLDivElement>(null);
+  /** Minuteur actif pendant le défilement lancé par un toucher sur une catégorie. */
+  const verrou = useRef(0);
+
+  // Pendant ce défilement, les catégories traversées ne s'allument pas une à une.
+  function choisirCategorie(id: string) {
+    setActive(id);
+    window.clearTimeout(verrou.current);
+    const liberer = () => {
+      window.clearTimeout(verrou.current);
+      verrou.current = 0;
+    };
+    // Secours pour les navigateurs sans l'événement scrollend.
+    verrou.current = window.setTimeout(liberer, 1000);
+    window.addEventListener('scrollend', liberer, { once: true });
+  }
 
   // L'heure avance : le statut Ouvert / Fermé se met à jour chaque minute.
   useEffect(() => {
@@ -42,6 +57,7 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
     if (apercu || !racine.current || !('IntersectionObserver' in window)) return;
     const observateur = new IntersectionObserver(
       (entrees) => {
+        if (verrou.current) return;
         const visible = entrees.filter((e) => e.isIntersecting).sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top)[0];
         if (visible) setActive(visible.target.id.replace('cat-', ''));
       },
@@ -123,7 +139,7 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
                 href={`#cat-${c.id}`}
                 className={active === c.id ? 'est-active' : undefined}
                 aria-current={active === c.id ? 'true' : undefined}
-                onClick={() => setActive(c.id)}
+                onClick={() => choisirCategorie(c.id)}
               >
                 {c.nom}
               </a>
