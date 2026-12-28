@@ -1,0 +1,395 @@
+/* La note du client et l'avis hors connexion : communs aux 5 styles, aux couleurs de chacun. */
+
+.mq-avis {
+  position: relative;
+  z-index: 4;
+  margin: 0;
+  padding: 10px 16px;
+  background: #fde68a;
+  color: #1c1917;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mq-plat {
+  position: relative;
+}
+
+.mn-quantite {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.mn-quantite button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--trait-fort);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--texte);
+  font: 700 22px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.mn-quantite.est-choisi .mn-plus {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+
+.mn-quantite span {
+  min-width: 30px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* La place de la barre, pour que le bas du menu reste lisible. */
+.mq.avec-note .mq-pied {
+  padding-bottom: 130px;
+}
+
+.avec-apercu-style .mq.avec-note .mq-pied {
+  padding-bottom: 200px;
+}
+
+.mn-barre {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--trait-fort);
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: 0 -10px 26px rgb(0 0 0 / 0.16);
+  transform: translateX(-50%);
+}
+
+.avec-apercu-style .mn-barre {
+  bottom: 64px;
+}
+
+.mn-barre p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.mn-barre p span {
+  color: var(--doux);
+  font-size: 14px;
+}
+
+.mn-barre strong {
+  font-size: 21px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mn-barre button,
+.mn-boutons button,
+.sn-note > button {
+  min-height: 50px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font: 700 16px/1.2 var(--police-texte);
+  cursor: pointer;
+}
+
+.mn-feuille {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92%;
+  margin: auto auto 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+}
+
+.mn-feuille::backdrop {
+  background: rgb(8 5 4 / 0.72);
+}
+
+@media (min-width: 560px) {
+  .mn-feuille {
+    margin: auto;
+    border-radius: 22px;
+  }
+}
+
+.mn-feuille-int {
+  padding: 24px 20px max(20px, env(safe-area-inset-bottom));
+}
+
+.mn-feuille h2 {
+  margin: 0;
+  font-family: var(--police-titre), var(--police-texte);
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.mn-lieu,
+.mn-vide {
+  margin: 4px 0 0;
+  color: var(--doux);
+}
+
+.mn-feuille ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mn-feuille li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--trait-fort);
+}
+
+.mn-feuille li > div:first-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mn-feuille li strong {
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.mn-feuille li > div:first-child span {
+  color: var(--doux);
+  font-size: 14.5px;
+}
+
+.mn-feuille .mn-quantite {
+  flex-shrink: 0;
+  align-self: center;
+  margin-top: 0;
+}
+
+.mn-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 18px 0 0;
+  font-size: 18px;
+}
+
+.mn-total strong {
+  font-size: 30px;
+  white-space: nowrap;
+}
+
+.mn-consigne {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.mn-boutons {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.mn-boutons .mn-revenir {
+  flex: 1;
+}
+
+.mn-boutons .mn-effacer {
+  border: 1.5px solid var(--trait-fort);
+  background: transparent;
+  color: var(--texte);
+}
+
+/* Dans la scène « Maquis de nuit » */
+.sn-note {
+  margin-top: 16px;
+}
+
+.sn-note > button {
+  width: 100%;
+}
+
+.sn-note .mn-quantite {
+  margin-top: 0;
+}
+
+.sn-note .mn-quantite button {
+  width: 50px;
+  height: 50px;
+}
+
+/* Numéro de table */
+.mq-table {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--texte);
+  color: var(--fond);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.mq-entete .mq-table {
+  margin-right: 8px;
+}
+
+.mn-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mn-tete .mq-table {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* ---------- Livraison ou à emporter, par WhatsApp ---------- */
+
+.mn-envoi {
+  margin-top: 16px;
+  border: 1.5px solid var(--trait-fort);
+  border-radius: 14px;
+}
+
+.mn-envoi summary {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mn-envoi summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 22px;
+}
+
+.mn-envoi[open] summary::after {
+  content: '−';
+}
+
+.mn-envoi summary::-webkit-details-marker {
+  display: none;
+}
+
+.mn-envoi-int {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 16px 16px;
+}
+
+.mn-envoi label {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mn-envoi input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--trait-fort);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--texte);
+  font: 400 16px/1.3 var(--police-texte);
+}
+
+.mn-envoi input::placeholder {
+  color: var(--doux);
+}
+
+.mn-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mn-modes button,
+.mn-copier {
+  min-height: 46px;
+  border: 1.5px solid var(--trait-fort);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--texte);
+  font: 700 15px/1.2 var(--police-texte);
+  cursor: pointer;
+}
+
+.mn-modes button[aria-pressed='true'] {
+  border-color: var(--texte);
+  background: var(--texte);
+  color: var(--fond);
+}
+
+.mn-whatsapp {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  margin-top: 8px;
+  border-radius: 14px;
+  background: #0b6b4f;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mn-aide,
+.mn-ferme,
+.mn-erreur {
+  margin: 0;
+  color: var(--doux);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.mn-erreur {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.mn-feuille :is(button, a, input, summary):focus-visible,
+.mn-barre button:focus-visible,
+.mn-quantite button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

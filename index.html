@@ -7,9 +7,16 @@
     <meta name="theme-color" content="#16181D" />
     <title>Menu QR · prototype</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      .attente { margin: 38vh 24px 0; font: 600 17px/1.6 system-ui, sans-serif; text-align: center; color: #5b5048; }
+      .attente span { font-weight: 400; animation: lent 0s 5s both; }
+      @keyframes lent { from { visibility: hidden; } to { visibility: visible; } }
+    </style>
   </head>
   <body>
-    <div id="racine"></div>
+    <div id="racine">
+      <p class="attente">Le menu arrive…<br /><span>La connexion est lente, encore un instant.</span></p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

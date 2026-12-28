@@ -8,6 +8,10 @@ import { sceneDuPlat } from '../donnees/scenesNuit';
 import { Icone } from './Icone';
 import { Braises, MurNuit } from './EnteteNuit';
 import { SceneNuit } from './SceneNuit';
+import { ImageSure } from './ImageSure';
+import { BarreNote, FeuilleNote, Quantite } from './MaNote';
+import { useNote } from '../donnees/note';
+import { useEnLigne } from '../outils/connexion';
 
 interface Props {
   menu: MenuComplet;
@@ -15,10 +19,12 @@ interface Props {
   apparence?: Apparence;
   /** Aperçu dans l'espace gérant : pas de suivi du défilement. */
   apercu?: boolean;
+  /** Numéro de la table, quand le QR code scanné est celui d'une table. */
+  table?: number | null;
 }
 
 /** Le menu tel que le client le voit après avoir scanné le QR code. */
-export function MenuPublic({ menu, apparence, apercu = false }: Props) {
+export function MenuPublic({ menu, apparence, apercu = false, table = null }: Props) {
   const { restaurant, categories, plats } = menu;
   const a = apparence ?? restaurant.apparence;
   const surface = THEMES[a.theme].vignette.surface;
@@ -84,6 +90,9 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
     [nuit, a.photos, sections],
   );
   const [eclaire, setEclaire] = useState<string | null>(null);
+  const note = useNote(restaurant.id, plats, apercu);
+  const [noteOuverte, setNoteOuverte] = useState(false);
+  const enLigne = useEnLigne();
 
   function eclairer(id: string) {
     // Le bouton Retour du téléphone ferme la lampe au lieu de quitter le menu.
@@ -91,8 +100,16 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
     setEclaire(id);
   }
 
+  function ouvrirNote() {
+    window.history.pushState({ ...window.history.state, note: true }, '');
+    setNoteOuverte(true);
+  }
+
   useEffect(() => {
-    const fermer = () => setEclaire(null);
+    const fermer = () => {
+      setEclaire(null);
+      setNoteOuverte(false);
+    };
     window.addEventListener('popstate', fermer);
     return () => window.removeEventListener('popstate', fermer);
   }, []);
@@ -116,9 +133,14 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
       ref={racine}
       className={`mq theme-${a.theme} aff-${a.affichage} ${a.photos ? 'avec-photos' : 'sans-photos'}${
         a.couverture ? ' avec-couverture' : ''
-      }`}
+      }${note.articles > 0 ? ' avec-note' : ''}`}
       style={style}
     >
+      {!enLigne && !apercu && (
+        <p className="mq-avis" role="status">
+          Pas de connexion. Vous voyez le menu gardé sur votre téléphone : confirmez les prix avec le serveur.
+        </p>
+      )}
       <header className="mq-entete">
         {a.couverture && <img className="mq-couverture" src={a.couverture} alt="" />}
         <div className="mq-motif" aria-hidden="true" />
@@ -132,6 +154,7 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
           <p className="mq-lieu">
             {restaurant.type} à {restaurant.quartier}
           </p>
+          {table && <p className="mq-table">Table {table}</p>}
           <div className="mq-ornement" aria-hidden="true">
             <span />
           </div>
@@ -192,7 +215,7 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
                   }`}
                 >
                   {image && (
-                    <img className={`mq-photo${p.photo ? '' : ' mq-photo-3d'}`} src={image} alt={p.nom} loading="lazy" decoding="async" />
+                    <ImageSure className={`mq-photo${p.photo ? '' : ' mq-photo-3d'}`} src={image} alt={p.nom} loading="lazy" decoding="async" />
                   )}
                   <div className="mq-plat-corps">
                     {(p.platDuJour || !p.disponible) && (
@@ -220,6 +243,7 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
                       <span className="mq-prix">{fcfa(p.prix)}</span>
                     </div>
                     {p.description && <p className="mq-plat-desc">{p.description}</p>}
+                    {p.disponible && <Quantite plat={p} note={note} />}
                   </div>
                 </article>
                 );
@@ -240,7 +264,9 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
         </a>
       </footer>
 
-      {eclaire && <SceneNuit plats={eclairables} depart={eclaire} onFermer={() => window.history.back()} />}
+      {eclaire && <SceneNuit plats={eclairables} depart={eclaire} note={note} onFermer={() => window.history.back()} />}
+      {!apercu && <BarreNote note={note} onOuvrir={ouvrirNote} />}
+      {noteOuverte && <FeuilleNote note={note} restaurant={restaurant} table={table} onFermer={() => window.history.back()} />}
     </div>
   );
 }

@@ -5,6 +5,15 @@ export function fcfa(montant: number): string {
   return `${String(montant).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0FCFA`;
 }
 
+export const TABLES_MAX = 60;
+
+/** Numéro de table lu dans l'adresse du QR code (?t=7). Toute autre valeur est ignorée. */
+export function numeroTable(valeur: string | null): number | null {
+  if (!valeur || !/^\d{1,2}$/.test(valeur)) return null;
+  const n = Number(valeur);
+  return n >= 1 && n <= TABLES_MAX ? n : null;
+}
+
 export function slugifier(texte: string): string {
   return texte
     .normalize('NFD')

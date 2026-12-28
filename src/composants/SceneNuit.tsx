@@ -1,16 +1,22 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Plat } from '../types';
 import { sceneDuPlat } from '../donnees/scenesNuit';
+import type { Note } from '../donnees/note';
+import { connexionFaible } from '../outils/connexion';
 import { fcfa } from '../outils/format';
+import { ImageSure } from './ImageSure';
+import { Quantite } from './MaNote';
 import { animerCanvas, pastille } from './EnteteNuit';
 
 const calme = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Un plat sous la lampe. On glisse pour passer au suivant : une lampe s'éteint, l'autre s'allume. */
-export function SceneNuit({ plats, depart, onFermer }: { plats: Plat[]; depart: string; onFermer: () => void }) {
+export function SceneNuit({ plats, depart, note, onFermer }: { plats: Plat[]; depart: string; note: Note; onFermer: () => void }) {
+  // Réseau très lent : on ne charge que le plat regardé, pas ses voisins.
+  const [voisins] = useState(() => (connexionFaible() ? [0] : [-1, 0, 1]));
   const debut = Math.max(0, plats.findIndex((p) => p.id === depart));
   const [index, setIndex] = useState(debut);
-  const [vus, setVus] = useState<ReadonlySet<number>>(() => new Set([debut - 1, debut, debut + 1]));
+  const [vus, setVus] = useState<ReadonlySet<number>>(() => new Set(voisins.map((v) => debut + v)));
   const fenetre = useRef<HTMLDialogElement>(null);
   const piste = useRef<HTMLDivElement>(null);
   const vapeur = useRef<HTMLCanvasElement>(null);
@@ -42,7 +48,7 @@ export function SceneNuit({ plats, depart, onFermer }: { plats: Plat[]; depart: 
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    setVus((v) => (v.has(index) && v.has(index + 1) && v.has(index - 1) ? v : new Set([...v, index - 1, index, index + 1])));
+    setVus((v) => (voisins.every((k) => v.has(index + k)) ? v : new Set([...v, ...voisins.map((k) => index + k)])));
     if (index !== debut && !calme())
       texte.current?.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
   }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -112,10 +118,11 @@ export function SceneNuit({ plats, depart, onFermer }: { plats: Plat[]; depart: 
                 <div key={p.id} className="sn-vue" aria-hidden={i !== index}>
                   {s && vus.has(i) && (
                     <div className={`sn-plan${s.jour ? '' : ' est-photo'}`}>
-                      <img src={s.nuit} alt={p.nom} draggable={false} />
+                      {s.jour && <ImageSure className="sn-attente" src={s.vignette} alt="" draggable={false} />}
+                      <ImageSure src={s.nuit} alt={p.nom} draggable={false} />
                       <div className="sn-lumiere">
                         <div className={i === debut ? 'sn-allume' : undefined}>
-                          <img src={s.jour ?? s.nuit} alt="" draggable={false} />
+                          <ImageSure src={s.jour ?? s.nuit} alt="" draggable={false} />
                           {s.jour && <span className="sn-faisceau" />}
                           {s.jour && <span className="sn-ampoule" />}
                         </div>
@@ -153,6 +160,17 @@ export function SceneNuit({ plats, depart, onFermer }: { plats: Plat[]; depart: 
             {plat.platDuJour && plat.disponible && <span>Plat du jour</span>}
           </p>
           {plat.description && <p className="sn-desc">{plat.description}</p>}
+          {plat.disponible && (
+            <div className="sn-note">
+              {note.nombre(plat.id) > 0 ? (
+                <Quantite plat={plat} note={note} />
+              ) : (
+                <button type="button" onClick={() => note.changer(plat.id, 1)}>
+                  Ajouter à ma note
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </dialog>

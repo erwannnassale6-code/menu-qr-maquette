@@ -1,0 +1,14 @@
+/* Tilt Neon et Caveat Brush (licence SIL OFL), réduites aux caractères du français. */
+@font-face {
+  font-family: 'Tilt Neon';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../polices/tilt-neon.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Caveat Brush';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../polices/caveat-brush.woff2') format('woff2');
+}

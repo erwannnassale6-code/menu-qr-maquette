@@ -28,11 +28,16 @@ let cache: BaseDonnees | null = null;
 let versionCourante = 0;
 const abonnes = new Set<() => void>();
 
-/** Une démo déjà ouverte dans ce navigateur garde l'ancien numéro fictif : on le remplace. */
-function actualiserNumeroDemo(base: BaseDonnees): BaseDonnees {
+/** Une démo déjà ouverte dans ce navigateur garde l'ancien numéro fictif et l'ancien style : on les remplace. */
+function actualiserDemo(base: BaseDonnees): BaseDonnees {
   const demo = base.restaurants.find((r) => r.codeQr === CODE_DEMO);
   if (demo?.telephone === TELEPHONE_FICTIF) demo.telephone = TELEPHONE_DEMO;
   if (demo?.whatsapp === TELEPHONE_FICTIF) demo.whatsapp = TELEPHONE_DEMO;
+  // Le style choisi par le gérant n'est jamais remplacé : seulement l'ancien style de départ, une fois.
+  if (demo && !base.demoDeNuit) {
+    if (JSON.stringify(demo.apparence) === JSON.stringify(apparenceDuTheme('maquis'))) demo.apparence = apparenceDuTheme('nuit');
+    base.demoDeNuit = true;
+  }
   return base;
 }
 
@@ -41,7 +46,7 @@ function lire(): BaseDonnees {
   try {
     const brut = localStorage.getItem(CLE);
     const base = brut ? (JSON.parse(brut) as BaseDonnees) : null;
-    cache = base && base.version === 1 ? actualiserNumeroDemo(base) : creerBaseDemo();
+    cache = base && base.version === 1 ? actualiserDemo(base) : creerBaseDemo();
   } catch {
     cache = creerBaseDemo();
   }
@@ -143,7 +148,10 @@ export const depotLocal: Depot = {
     if (!restaurant) return null;
     const proprietaire = base.comptes.find((c) => c.email === base.session)?.restaurantId === restaurant.id;
     if (!restaurant.estPublie && !proprietaire) return null;
-    return structuredClone(menuDe(base, restaurant));
+    // Le mot de passe du Wi-Fi reste sur l'affichette, il ne part jamais avec le menu public.
+    const menu = structuredClone(menuDe(base, restaurant));
+    delete menu.restaurant.wifi;
+    return menu;
   },
 
   async slugDepuisCodeQr(code) {

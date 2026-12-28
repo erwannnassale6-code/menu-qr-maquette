@@ -1,8 +1,14 @@
 import QRCode from 'qrcode';
 
 /** Adresse fixe imprimée dans le QR code. */
-export function adresseQr(codeQr: string): string {
-  return `${window.location.origin}/r/${codeQr}`;
+export function adresseQr(codeQr: string, table?: number): string {
+  return `${window.location.origin}/r/${codeQr}${table ? `?t=${table}` : ''}`;
+}
+
+/** Contenu standard d'un QR code Wi-Fi : l'appareil photo propose de se connecter. */
+export function contenuWifi(wifi: { nom: string; motDePasse: string }): string {
+  const propre = (t: string) => t.replace(/([\\;,:"])/g, '\\$1');
+  return `WIFI:T:${wifi.motDePasse ? 'WPA' : 'nopass'};S:${propre(wifi.nom)};${wifi.motDePasse ? `P:${propre(wifi.motDePasse)};` : ''};`;
 }
 
 export function qrSvg(adresse: string): Promise<string> {
