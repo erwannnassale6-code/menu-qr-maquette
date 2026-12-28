@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import type { Plage, TypeEtablissement } from '../../types';
 import { depot } from '../../donnees/depot';
 import { useAction, useMonMenu } from '../../composants/EspaceGerant';
-import { EnTete } from '../../composants/Elements';
+import { EnTete, Interrupteur } from '../../composants/Elements';
 import { Icone } from '../../composants/Icone';
 import { telephoneIvoirien, telephoneLisible } from '../../outils/format';
 
@@ -19,6 +19,9 @@ export function GerantInfos() {
   const [telephone, setTelephone] = useState(telephoneLisible(restaurant.telephone));
   const [whatsapp, setWhatsapp] = useState(telephoneLisible(restaurant.whatsapp));
   const [plages, setPlages] = useState<Plage[]>(restaurant.horaires);
+  const [wifiNom, setWifiNom] = useState(restaurant.wifi?.nom ?? '');
+  const [wifiMdp, setWifiMdp] = useState(restaurant.wifi?.motDePasse ?? '');
+  const [horsPlace, setHorsPlace] = useState(restaurant.horsPlace !== false);
   const [erreur, setErreur] = useState<string | null>(null);
 
   function modifierPlage(i: number, cle: keyof Plage, valeur: string) {
@@ -32,8 +35,11 @@ export function GerantInfos() {
     if (!nom.trim()) return setErreur('Le nom est obligatoire.');
     if (!tel || !wa) return setErreur('Les numéros doivent avoir 10 chiffres, par exemple 07 00 00 00 00.');
     if (plages.some((p) => !p.ouverture || !p.fermeture)) return setErreur('Complétez chaque plage horaire.');
+    if (wifiMdp && !wifiNom.trim()) return setErreur('Indiquez aussi le nom du Wi-Fi.');
+    if (wifiMdp && wifiMdp.length < 8) return setErreur('Un mot de passe Wi-Fi a au moins 8 caractères.');
     setErreur(null);
-    await agir(() => depot.modifierInfos({ nom: nom.trim(), type, quartier: quartier.trim(), telephone: tel, whatsapp: wa, horaires: plages }), 'Informations enregistrées');
+    const wifi = wifiNom.trim() ? { nom: wifiNom.trim(), motDePasse: wifiMdp } : null;
+    await agir(() => depot.modifierInfos({ nom: nom.trim(), type, quartier: quartier.trim(), telephone: tel, whatsapp: wa, horaires: plages, wifi, horsPlace }), 'Informations enregistrées');
   }
 
   async function deconnecter() {
@@ -103,6 +109,37 @@ export function GerantInfos() {
               Ajouter une plage
             </button>
           )}
+        </section>
+
+        <section className="g-carte">
+          <div className="g-ligne-reglage">
+            <div>
+              <p className="g-carte-titre">Livraison et à emporter</p>
+              <p className="g-texte-doux">Le client envoie sa note sur votre WhatsApp. Vous confirmez le prix et le délai.</p>
+            </div>
+            <Interrupteur actif={horsPlace} libelle="Proposer la livraison et la vente à emporter par WhatsApp" onBasculer={() => setHorsPlace((v) => !v)} />
+          </div>
+        </section>
+
+        <section className="g-carte g-carte-int g-formulaire" aria-labelledby="titre-wifi">
+          <div>
+            <h2 id="titre-wifi" className="g-carte-titre">
+              Wi-Fi des clients (facultatif)
+            </h2>
+            <p className="g-texte-doux">
+              L’affichette aura un deuxième QR code, pour connecter les clients sans données mobiles. Donnez un Wi-Fi invité,
+              jamais celui de votre caisse.
+            </p>
+          </div>
+          <div className="g-champ">
+            <label htmlFor="wifi-nom">Nom du Wi-Fi</label>
+            <input id="wifi-nom" className="g-input" value={wifiNom} onChange={(e) => setWifiNom(e.target.value)} maxLength={32} autoComplete="off" autoCapitalize="none" spellCheck={false} />
+          </div>
+          <div className="g-champ">
+            <label htmlFor="wifi-mdp">Mot de passe</label>
+            <input id="wifi-mdp" className="g-input" value={wifiMdp} onChange={(e) => setWifiMdp(e.target.value)} maxLength={63} autoComplete="off" autoCapitalize="none" spellCheck={false} />
+            <p className="g-aide">Il sera écrit sur l’affichette. Laissez vide si le Wi-Fi est ouvert.</p>
+          </div>
         </section>
 
         {erreur && (

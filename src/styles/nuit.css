@@ -2,7 +2,8 @@
    Thème MAQUIS DE NUIT : néon, gril, et le plat qui s'éclaire (.sn)
    ===================================================================== */
 
-.theme-nuit {
+.theme-nuit,
+.sn {
   --fond: #0e0a08;
   --surface: #1b1310;
   --texte: #f4ede0;
@@ -74,6 +75,14 @@
   background: var(--accent);
   mix-blend-mode: screen;
   animation: nuit-neon 1.7s linear 1;
+}
+
+.mq-mur-neon:not(:has(img)) {
+  display: none;
+}
+
+.mq-mur.est-simple {
+  background: radial-gradient(ellipse 70% 34% at 50% 34%, color-mix(in srgb, var(--accent) 45%, transparent), transparent);
 }
 
 .mq-mur-neon img {
@@ -288,9 +297,10 @@
   margin: 0;
   padding: 0;
   border: 0;
+  --police-texte: 'DM Sans', system-ui, sans-serif;
   background: #0a0706;
   color: #f4ede0;
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: var(--police-texte);
   animation: nuit-ouvre 0.32s ease-out 1;
 }
 
@@ -374,6 +384,13 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.sn-plan .sn-attente {
+  inset: auto 0 11%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  opacity: 0.45;
 }
 
 .sn-lumiere {

@@ -66,6 +66,19 @@ export function GerantQr() {
           <Icone nom="imprimer" taille={18} />
           Imprimer l’affichette de table
         </Link>
+        <Link to="/menu-papier" className="g-bouton est-secondaire est-plein">
+          <Icone nom="imprimer" taille={18} />
+          Imprimer le menu papier
+        </Link>
+        {!restaurant.wifi && (
+          <p className="g-info">
+            <Icone nom="info" taille={18} />
+            <span>
+              Des clients sans données mobiles ? <Link to="/gerant/infos">Ajoutez votre Wi-Fi</Link>, il sera imprimé sur
+              l’affichette.
+            </span>
+          </p>
+        )}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
           <button type="button" className="g-bouton est-secondaire est-petit" onClick={telechargerPng}>
             <Icone nom="telecharger" taille={18} />

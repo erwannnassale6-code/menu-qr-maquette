@@ -20,6 +20,8 @@ export interface BaseDonnees {
   /** restaurantId → jour → nombre de consultations */
   consultations: Record<string, Record<string, number>>;
   session: string | null;
+  /** La démo est déjà passée au style « Maquis de nuit » dans ce navigateur. */
+  demoDeNuit?: boolean;
 }
 
 const MENU_DEMO: { nom: string; plats: [string, string, number, Partial<Plat>?][] }[] = [
@@ -90,7 +92,7 @@ export function creerBaseDemo(): BaseDonnees {
     whatsapp: TELEPHONE_DEMO,
     horaires: [{ ouverture: '11:00', fermeture: '23:00' }],
     estPublie: true,
-    apparence: apparenceDuTheme('maquis'),
+    apparence: apparenceDuTheme('nuit'),
     misAJourLe: maintenant,
     creeLe: maintenant,
   };
@@ -123,5 +125,6 @@ export function creerBaseDemo(): BaseDonnees {
     comptes: [{ email: EMAIL_DEMO, restaurantId }],
     consultations: { [restaurantId]: consultationsExemple() },
     session: null,
+    demoDeNuit: true,
   };
 }

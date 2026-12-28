@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { depot } from '../donnees/depot';
 import { useRequete } from '../donnees/hooks';
 import { MenuPublic } from '../composants/MenuPublic';
+import { numeroTable } from '../outils/format';
 import { Introuvable } from './Introuvable';
 import { apparenceDuTheme, estThemeId, LISTE_THEMES } from '../themes';
 
@@ -35,7 +36,7 @@ export function MenuPage() {
 
   return (
     <div className={apparence ? 'avec-apercu-style' : undefined}>
-      <MenuPublic menu={menu} apparence={apparence} />
+      <MenuPublic menu={menu} apparence={apparence} table={numeroTable(parametres.get('t'))} />
       {apparence && (
         <nav className="apercu-style" aria-label="Essayer un autre style">
           <span>Essai de style :</span>

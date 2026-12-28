@@ -14,7 +14,8 @@ aux gérants et de point de départ aux développeurs de la V1.
 | `/r/TA7K2Q` | Adresse fixe du QR code, qui redirige vers le menu |
 | `/connexion?demo=1` | Ouvre directement l'espace gérant de démonstration |
 | `/gerant` | Espace gérant : menu, disponibilité, style, QR code, statistiques |
-| `/affichette` | Affichette A6 à imprimer pour les tables |
+| `/affichette` | Affichettes A6 à imprimer, une par table si besoin |
+| `/menu-papier` | Menu A4 à imprimer, pour les clients sans connexion |
 
 ## Ce que fait le prototype
 
@@ -35,6 +36,30 @@ Le nom du restaurant devient une enseigne au néon, à la couleur choisie. Un pl
 (`SceneNuit.tsx`) et on passe au suivant en glissant. Une photo ajoutée par le gérant remplace toujours l'image 3D.
 Les images 3D (`public/nuit/`) ne servent qu'aux plats de démonstration, reliés par leur identifiant dans
 `src/donnees/scenesNuit.ts`. Le nom peut être de n'importe quelle longueur : c'est du texte, pas une image.
+
+## Mauvaise connexion
+
+- **Première ouverture** : le client ne télécharge que le menu (les écrans du gérant sont séparés). Le texte et les prix
+  s'affichent avant les images.
+- **Ensuite** : `public/sw.js` garde le menu sur le téléphone. Il se rouvre et la note marche sans réseau.
+  Un bandeau prévient alors que les prix sont à confirmer.
+- **Réseau 2G ou économie de données** : pas de décor lourd ni de chargement d'avance (`src/outils/connexion.ts`).
+- **Client sans aucune connexion** : QR code du Wi-Fi sur l'affichette (réglé dans Mon restaurant) et menu papier A4
+  (`/menu-papier`), fait avec les mêmes prix.
+- **En V1** : ne jamais renvoyer le Wi-Fi avec le menu public, et garder aussi la dernière réponse de Supabase sur le téléphone, avec sa date, et l'afficher dans le bandeau.
+
+## Ma note
+
+Le client ajoute des plats, voit le total et montre l'écran au serveur. Hors du restaurant (pas de numéro de table),
+il peut préparer un message WhatsApp pour une livraison ou une vente à emporter : le site n'envoie rien lui-même.
+Le gérant peut retirer cette option dans Mon restaurant. La note reste sur son
+téléphone, 6 heures au plus (`src/donnees/note.ts`).
+
+## Numéros de table
+
+Sur la page Affichette, le gérant indique son nombre de tables : chaque affichette a son QR code (`/r/CODE?t=7`).
+Le numéro s'affiche en haut du menu et sur la note montrée au serveur. Il vient de l'adresse, donc il ne prouve rien :
+si les commandes sont un jour envoyées en ligne, il faudra un code secret par table.
 
 ## Limites du prototype
 

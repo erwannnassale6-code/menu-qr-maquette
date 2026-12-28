@@ -24,7 +24,7 @@ export function erreurNomCategorie(nom: string): string | null {
 }
 
 export const SLUGS_INTERDITS = new Set([
-  'admin', 'r', 'm', 'api', 'connexion', 'inscription', 'gerant', 'affichette', 'aide',
+  'admin', 'r', 'm', 'api', 'connexion', 'inscription', 'gerant', 'affichette', 'menu-papier', 'aide',
 ]);
 
 export function emailValide(email: string): boolean {

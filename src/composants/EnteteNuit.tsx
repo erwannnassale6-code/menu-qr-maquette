@@ -1,12 +1,17 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { connexionFaible } from '../outils/connexion';
+import { ImageSure } from './ImageSure';
 
 /** Mur de tôle et gril. La lumière du néon prend la couleur d'accent du restaurant. */
 export function MurNuit() {
+  // Réseau très lent : une simple lueur dessinée par le navigateur, sans image à télécharger.
+  const [simple] = useState(connexionFaible);
+  if (simple) return <div className="mq-mur est-simple" aria-hidden="true" />;
   return (
     <div className="mq-mur" aria-hidden="true">
-      <img src="/nuit/mur.webp" alt="" width={860} height={960} />
+      <ImageSure src="/nuit/mur.webp" alt="" width={860} height={960} />
       <div className="mq-mur-neon">
-        <img src="/nuit/halo.webp" alt="" width={860} height={960} />
+        <ImageSure src="/nuit/halo.webp" alt="" width={860} height={960} />
       </div>
     </div>
   );

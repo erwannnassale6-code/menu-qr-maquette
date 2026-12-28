@@ -39,6 +39,10 @@ export interface Restaurant {
   whatsapp: string;
   /** Prototype : mêmes plages tous les jours. La V1 prévoit des plages par jour. */
   horaires: Plage[];
+  /** Wi-Fi offert aux clients, imprimé sur l'affichette. Jamais envoyé avec le menu public. */
+  wifi?: { nom: string; motDePasse: string } | null;
+  /** Livraison et vente à emporter par WhatsApp. Absent : proposé. */
+  horsPlace?: boolean;
   estPublie: boolean;
   apparence: Apparence;
   misAJourLe: string;
@@ -99,5 +103,5 @@ export type DonneesPlat = Pick<
 
 export type InfosRestaurant = Pick<
   Restaurant,
-  'nom' | 'type' | 'quartier' | 'telephone' | 'whatsapp' | 'horaires' | 'estPublie'
+  'nom' | 'type' | 'quartier' | 'telephone' | 'whatsapp' | 'horaires' | 'wifi' | 'horsPlace' | 'estPublie'
 >;
