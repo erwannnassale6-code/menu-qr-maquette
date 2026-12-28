@@ -23,6 +23,11 @@ export function MenuPage() {
     if (menu && !styleTeste) void depot.compterConsultation(menu.restaurant.id);
   }, [menu?.restaurant.id, styleTeste]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Le style essayé reste visible dans la barre qui défile de côté.
+  useEffect(() => {
+    document.querySelector('.apercu-style [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [styleTeste, menu?.restaurant.id]);
+
   if (requete.chargement && !menu) return null;
   if (!menu) return <Introuvable message="Ce menu n'existe pas ou n'est pas encore publié." />;
 

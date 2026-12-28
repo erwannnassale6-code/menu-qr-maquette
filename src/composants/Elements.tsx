@@ -48,7 +48,7 @@ export function VignetteTheme({ theme, accent }: { theme: DefinitionTheme; accen
         fontFamily: `'${theme.policeTitre}', serif`,
       }}
     >
-      <b style={{ textTransform: theme.id === 'street' ? 'uppercase' : undefined, fontStyle: theme.id === 'lounge' ? 'italic' : undefined }}>
+      <b style={{ textTransform: theme.id === 'street' ? 'uppercase' : undefined, fontStyle: theme.id === 'lounge' ? 'italic' : undefined, textShadow: theme.id === 'nuit' ? `0 0 5px ${couleur}, 0 0 14px ${couleur}` : undefined }}>
         Chez Tantie Awa
       </b>
       <span style={{ fontFamily: 'DM Sans, sans-serif' }}>
@@ -56,7 +56,7 @@ export function VignetteTheme({ theme, accent }: { theme: DefinitionTheme; accen
         <i
           style={{
             background: entete ? theme.vignette.surface : theme.id === 'lounge' ? 'transparent' : couleur,
-            color: entete ? '#111' : theme.id === 'lounge' ? couleur : '#fff',
+            color: entete || theme.id === 'nuit' ? '#111' : theme.id === 'lounge' ? couleur : '#fff',
             border: theme.id === 'lounge' ? `1px solid ${couleur}` : undefined,
           }}
         >

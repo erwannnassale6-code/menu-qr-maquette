@@ -61,7 +61,7 @@ export function Accueil() {
           </div>
         </section>
 
-        <h2 className="acc-section-titre">4 styles au choix, à vos couleurs</h2>
+        <h2 className="acc-section-titre">5 styles au choix, à vos couleurs</h2>
         <p className="g-texte-doux" style={{ marginTop: 8, fontSize: 16 }}>
           Chaque restaurant choisit son style, sa couleur, sa police et la façon d’afficher ses plats.
         </p>

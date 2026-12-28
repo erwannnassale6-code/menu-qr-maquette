@@ -33,7 +33,7 @@ export function Affichette() {
 
   const a = restaurant.apparence;
   // Sur papier blanc, les couleurs claires (or, jaune) sont assombries pour rester lisibles.
-  const style = { '--accent': a.accent, '--accent-fonce': assombrir(a.accent, a.theme === 'lounge' || a.theme === 'street' ? 0.55 : 0.1) } as CSSProperties;
+  const style = { '--accent': a.accent, '--accent-fonce': assombrir(a.accent, a.theme === 'lounge' || a.theme === 'street' || a.theme === 'nuit' ? 0.55 : 0.1) } as CSSProperties;
 
   return (
     <div className="affichette-page">
