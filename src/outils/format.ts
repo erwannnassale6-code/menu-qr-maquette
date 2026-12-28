@@ -82,7 +82,7 @@ export function statutOuverture(plages: Plage[], maintenant = new Date()): { ouv
     const db = (minutes(b.ouverture) - actuel + 1440) % 1440;
     return da - db;
   })[0];
-  return { ouvert: false, texte: `Fermé · ouvre à ${heureLisible(prochaine.ouverture)}` };
+  return { ouvert: false, texte: `Fermé, ouvre à ${heureLisible(prochaine.ouverture)}` };
 }
 
 /** "0700000000" ou "07 00 00 00 00" → "+2250700000000" ; null si invalide. */

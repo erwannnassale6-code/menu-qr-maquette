@@ -103,18 +103,18 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
           <div className="mq-logo">
             {a.logo ? <img src={a.logo} alt={`Logo de ${restaurant.nom}`} /> : <span aria-hidden="true">{initiales(restaurant.nom)}</span>}
           </div>
-          <p className="mq-surtitre">
-            {restaurant.type} · {restaurant.quartier}
-          </p>
           <h1 className="mq-nom">{restaurant.nom}</h1>
+          <p className="mq-lieu">
+            {restaurant.type} à {restaurant.quartier}
+          </p>
           <div className="mq-ornement" aria-hidden="true">
             <span />
           </div>
           <p className={`mq-statut${statut.ouvert ? ' est-ouvert' : ''}`}>
             <span className="mq-point" aria-hidden="true" />
             <span>{statut.texte}</span>
-            <span className="mq-horaires"> · {horairesLisibles(restaurant.horaires)}</span>
-          </p>
+            </p>
+          <p className="mq-horaires">Horaires : {horairesLisibles(restaurant.horaires)}</p>
         </div>
       </header>
 
@@ -161,13 +161,7 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
                   key={p.id}
                   className={`mq-plat${p.disponible ? '' : ' est-epuise'}${p.platDuJour ? ' est-du-jour' : ''}`}
                 >
-                  {p.photo ? (
-                    <img className="mq-photo" src={p.photo} alt={p.nom} loading="lazy" decoding="async" />
-                  ) : (
-                    <div className="mq-photo mq-photo-vide" aria-hidden="true">
-                      <span>{p.nom.charAt(0)}</span>
-                    </div>
-                  )}
+                  {p.photo && <img className="mq-photo" src={p.photo} alt={p.nom} loading="lazy" decoding="async" />}
                   <div className="mq-plat-corps">
                     {(p.platDuJour || !p.disponible) && (
                       <div className="mq-badges">
@@ -195,7 +189,7 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
       </main>
 
       <footer className="mq-pied">
-        <p>Tous les prix sont en FCFA · mis à jour le {misAJour}</p>
+        <p>Tous les prix sont en FCFA, mis à jour le {misAJour}</p>
         <p>
           Menu créé avec <strong>{NOM_APPLI}</strong>
         </p>

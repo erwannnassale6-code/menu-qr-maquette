@@ -41,17 +41,17 @@ export function Accueil() {
             <h1>Le menu de votre restaurant, à jour sur le téléphone de vos clients.</h1>
             <p className="acc-intro">
               Vos clients scannent le QR code posé sur la table. Vous changez un prix, ajoutez une photo ou marquez un plat
-              épuisé en quelques secondes, depuis votre téléphone.
+              épuisé depuis votre téléphone, même en plein service.
             </p>
             <div className="acc-boutons">
               <Link to={`/m/${SLUG_DEMO}`} className="g-bouton est-accent">
                 <Icone nom="oeil" taille={18} />
                 Voir un menu exemple
               </Link>
-              <button type="button" className="g-bouton" onClick={essayerEspaceGerant}>
+              <button type="button" className="g-bouton est-secondaire" onClick={essayerEspaceGerant}>
                 Essayer l’espace gérant
               </button>
-              <Link to="/inscription" className="g-bouton est-secondaire">
+              <Link to="/inscription" className="g-bouton est-fantome">
                 Créer mon menu
               </Link>
             </div>
@@ -90,7 +90,7 @@ export function Accueil() {
             <span>Imprimez l’affichette et placez-la sur chaque table.</span>
           </li>
           <li>
-            <strong>Mettez à jour en un geste</strong>
+            <strong>Changez un prix ou un plat</strong>
             <span>Un plat est fini ? Un interrupteur, et vos clients le voient aussitôt.</span>
           </li>
         </ol>

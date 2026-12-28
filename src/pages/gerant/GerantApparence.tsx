@@ -115,7 +115,7 @@ export function GerantApparence() {
           <div className="g-ligne-reglage">
             <div>
               <p className="g-carte-titre">Photos des plats</p>
-              <p className="g-texte-doux">Sans photo, un plat affiche sa première lettre.</p>
+              <p className="g-texte-doux">Un plat sans photo garde son nom et son prix.</p>
             </div>
             <Interrupteur actif={a.photos} libelle="Afficher les photos des plats" onBasculer={() => changer({ photos: !a.photos })} />
           </div>

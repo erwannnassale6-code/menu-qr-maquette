@@ -1127,7 +1127,7 @@ fieldset.g-champ {
   }
 }
 
-.acc-hero h1 {
+.acc-hero > div > h1 {
   margin: 0;
   font-family: var(--g-police-titre);
   font-size: clamp(36px, 7vw, 58px);
@@ -1348,4 +1348,31 @@ fieldset.g-champ {
 
 .est-compact .g-telephone-ecran > .mq {
   zoom: 0.5;
+}
+
+/* ---------- Proposition de style ---------- */
+
+.acc-etapes {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: 640px;
+}
+
+.acc-etapes li {
+  position: relative;
+  padding: 14px 0 14px 46px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.acc-etapes li + li {
+  border-top: 1px solid var(--g-trait-fort);
+}
+
+.acc-etapes li::before {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  margin: 0;
 }

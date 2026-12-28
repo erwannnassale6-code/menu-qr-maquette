@@ -1087,3 +1087,62 @@
     transition: none !important;
   }
 }
+
+/* ---------- Proposition de style ---------- */
+
+.mq-nom {
+  margin-top: 18px;
+}
+
+.mq-lieu {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+
+.mq-horaires {
+  margin: 8px 0 0;
+  font-size: 14px;
+  opacity: 1;
+}
+
+.theme-lounge .mq-lieu,
+.theme-lounge .mq-horaires,
+.theme-bistro .mq-lieu,
+.theme-bistro .mq-horaires {
+  color: var(--doux);
+}
+
+.avec-couverture.theme-lounge .mq-lieu,
+.avec-couverture.theme-lounge .mq-horaires {
+  color: #ffffff;
+}
+
+/* Maquis : une liste, et une seule carte pour le plat du jour. */
+.theme-maquis.aff-liste .mq-plats {
+  gap: 0;
+}
+
+.theme-maquis.aff-liste .mq-plat {
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--trait-fort);
+  border-radius: 0;
+  background: transparent;
+}
+
+.theme-maquis.aff-liste .mq-plat:last-child {
+  border-bottom: 0;
+}
+
+.theme-maquis.aff-liste .mq-plat.est-du-jour {
+  margin-bottom: 6px;
+  padding: 16px;
+  border: 2px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+
+.theme-lounge .mq-nom,
+.theme-bistro .mq-nom {
+  margin-top: 18px;
+}
