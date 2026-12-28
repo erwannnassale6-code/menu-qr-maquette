@@ -29,3 +29,5 @@ import '@fontsource/space-grotesk/latin-700.css';
 import '@fontsource/fredoka/latin-500.css';
 import '@fontsource/fredoka/latin-600.css';
 import '@fontsource/fredoka/latin-700.css';
+import '@fontsource/tilt-neon/latin-400.css';
+import '@fontsource/caveat-brush/latin-400.css';

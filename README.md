@@ -8,9 +8,9 @@ aux gérants et de point de départ aux développeurs de la V1.
 
 | Adresse | Ce qu'on y voit |
 | --- | --- |
-| `/` | Présentation du produit, les 4 styles, accès à la démo |
+| `/` | Présentation du produit, les 5 styles, accès à la démo |
 | `/m/chez-tantie-awa` | Menu public du restaurant de démonstration |
-| `/m/chez-tantie-awa?style=lounge` | Essai d'un autre style sans rien modifier (`maquis`, `lounge`, `bistro`, `street`) |
+| `/m/chez-tantie-awa?style=lounge` | Essai d'un autre style sans rien modifier (`maquis`, `lounge`, `bistro`, `street`, `nuit`) |
 | `/r/TA7K2Q` | Adresse fixe du QR code, qui redirige vers le menu |
 | `/connexion?demo=1` | Ouvre directement l'espace gérant de démonstration |
 | `/gerant` | Espace gérant : menu, disponibilité, style, QR code, statistiques |
@@ -21,13 +21,20 @@ aux gérants et de point de départ aux développeurs de la V1.
 - **Menu public** : catégories, plats, prix en FCFA, photos, plat du jour, plat épuisé grisé,
   statut Ouvert / Fermé calculé dans le navigateur (heure d'Abidjan, plages après minuit gérées),
   boutons Appeler et WhatsApp.
-- **Personnalisation du style par chaque restaurant** : 4 thèmes (Maquis, Lounge, Bistro, Street),
+- **Personnalisation du style par chaque restaurant** : 5 thèmes (Maquis, Lounge, Bistro, Street, Maquis de nuit),
   4 couleurs par thème (choisies pour garder un contraste lisible), 5 polices de titres,
   3 affichages (liste, cartes, grille), photos activables, logo et photo de couverture,
   avec aperçu en direct.
 - **Espace gérant** : inscription, connexion, ajout / modification / suppression / tri des plats et
   catégories, interrupteurs Disponible et Plat du jour, publication du menu, QR code (PNG et SVG),
   affichette imprimable, statistiques de consultation, informations et horaires.
+
+## Style « Maquis de nuit »
+
+Le nom du restaurant devient une enseigne au néon, à la couleur choisie. Un plat illustré s'ouvre sous une lampe
+(`SceneNuit.tsx`) et on passe au suivant en glissant. Une photo ajoutée par le gérant remplace toujours l'image 3D.
+Les images 3D (`public/nuit/`) ne servent qu'aux plats de démonstration, reliés par leur identifiant dans
+`src/donnees/scenesNuit.ts`. Le nom peut être de n'importe quelle longueur : c'est du texte, pas une image.
 
 ## Limites du prototype
 
@@ -58,7 +65,7 @@ src/
     MenuPublic.tsx    le menu client, partagé par la page publique et l'aperçu
     EspaceGerant.tsx  mise en page, navigation, messages, protection des pages
   pages/              écrans publics et écrans du gérant
-  themes.ts           définition des 4 thèmes, couleurs et polices proposées
+  themes.ts           définition des 5 thèmes, couleurs et polices proposées
   styles/menu.css     thèmes du menu (variables CSS)
   styles/app.css      espace gérant et pages d'accueil
 ```

@@ -74,9 +74,23 @@ export const THEMES: Record<ThemeId, DefinitionTheme> = {
     affichage: 'grille',
     vignette: { fond: '#FFFFFF', surface: '#FFFFFF', texte: '#111111' },
   },
+  nuit: {
+    id: 'nuit',
+    nom: 'Maquis de nuit',
+    resume: 'Néon, gril et braises. Le plat touché s’éclaire.',
+    accents: [
+      { valeur: '#FF6A4D', nom: 'Braise' },
+      { valeur: '#FF6FA8', nom: 'Rose néon' },
+      { valeur: '#4FD8C0', nom: 'Lagune' },
+      { valeur: '#FFC043', nom: 'Ambre' },
+    ],
+    policeTitre: 'Tilt Neon',
+    affichage: 'liste',
+    vignette: { fond: '#0E0A08', surface: '#1B1310', texte: '#F4EDE0' },
+  },
 };
 
-export const LISTE_THEMES: DefinitionTheme[] = [THEMES.maquis, THEMES.lounge, THEMES.bistro, THEMES.street];
+export const LISTE_THEMES: DefinitionTheme[] = [THEMES.maquis, THEMES.lounge, THEMES.bistro, THEMES.street, THEMES.nuit];
 
 export const POLICES_TITRE: Teinte[] = [
   { valeur: 'Bricolage Grotesque', nom: 'Bricolage, moderne' },
@@ -84,6 +98,7 @@ export const POLICES_TITRE: Teinte[] = [
   { valeur: 'Cormorant Garamond', nom: 'Cormorant, raffinée' },
   { valeur: 'Space Grotesk', nom: 'Space Grotesk, urbaine' },
   { valeur: 'Fredoka', nom: 'Fredoka, ronde et gaie' },
+  { valeur: 'Tilt Neon', nom: 'Tilt Neon, enseigne lumineuse' },
 ];
 
 export const AFFICHAGES: { valeur: Affichage; nom: string }[] = [
@@ -93,7 +108,7 @@ export const AFFICHAGES: { valeur: Affichage; nom: string }[] = [
 ];
 
 export function estThemeId(valeur: string | null): valeur is ThemeId {
-  return valeur === 'maquis' || valeur === 'lounge' || valeur === 'bistro' || valeur === 'street';
+  return valeur !== null && Object.prototype.hasOwnProperty.call(THEMES, valeur);
 }
 
 /** Apparence complète d'un thème, avec ses réglages par défaut. */

@@ -1,7 +1,7 @@
 // Modèle de données du prototype. Il suit le plan de la V1 :
 // une table Supabase par interface (restaurants, categories, plats, consultations).
 
-export type ThemeId = 'maquis' | 'lounge' | 'bistro' | 'street';
+export type ThemeId = 'maquis' | 'lounge' | 'bistro' | 'street' | 'nuit';
 export type Affichage = 'liste' | 'cartes' | 'grille';
 export type TypeEtablissement = 'Maquis' | 'Restaurant' | 'Bar' | 'Lounge' | 'Pâtisserie' | 'Autre';
 

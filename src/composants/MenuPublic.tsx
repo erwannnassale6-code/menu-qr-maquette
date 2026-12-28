@@ -4,7 +4,10 @@ import { THEMES } from '../themes';
 import { fcfa, horairesLisibles, initiales, statutOuverture } from '../outils/format';
 import { assombrir, melanger } from '../outils/couleur';
 import { NOM_APPLI } from '../constantes';
+import { sceneDuPlat } from '../donnees/scenesNuit';
 import { Icone } from './Icone';
+import { Braises, MurNuit } from './EnteteNuit';
+import { SceneNuit } from './SceneNuit';
 
 interface Props {
   menu: MenuComplet;
@@ -74,6 +77,26 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
     puce?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }, [active, apercu]);
 
+  // Style « Maquis de nuit » : un plat illustré s'ouvre sous la lampe.
+  const nuit = a.theme === 'nuit';
+  const eclairables = useMemo(
+    () => (nuit && a.photos ? sections.flatMap((c) => c.plats).filter((p) => sceneDuPlat(p) !== null) : []),
+    [nuit, a.photos, sections],
+  );
+  const [eclaire, setEclaire] = useState<string | null>(null);
+
+  function eclairer(id: string) {
+    // Le bouton Retour du téléphone ferme la lampe au lieu de quitter le menu.
+    window.history.pushState({ ...window.history.state, lampe: true }, '');
+    setEclaire(id);
+  }
+
+  useEffect(() => {
+    const fermer = () => setEclaire(null);
+    window.addEventListener('popstate', fermer);
+    return () => window.removeEventListener('popstate', fermer);
+  }, []);
+
   const style = {
     '--accent': a.accent,
     '--accent-doux': melanger(a.accent, surface, 0.14),
@@ -99,6 +122,8 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
       <header className="mq-entete">
         {a.couverture && <img className="mq-couverture" src={a.couverture} alt="" />}
         <div className="mq-motif" aria-hidden="true" />
+        {nuit && !a.couverture && <MurNuit />}
+        {nuit && !apercu && <Braises />}
         <div className="mq-entete-int">
           <div className="mq-logo">
             {a.logo ? <img src={a.logo} alt={`Logo de ${restaurant.nom}`} /> : <span aria-hidden="true">{initiales(restaurant.nom)}</span>}
@@ -156,12 +181,19 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
               <span>{c.nom}</span>
             </h2>
             <div className="mq-plats">
-              {c.plats.map((p) => (
+              {c.plats.map((p) => {
+                const scene = nuit ? sceneDuPlat(p) : null;
+                const image = p.photo ?? scene?.vignette ?? null;
+                return (
                 <article
                   key={p.id}
-                  className={`mq-plat${p.disponible ? '' : ' est-epuise'}${p.platDuJour ? ' est-du-jour' : ''}`}
+                  className={`mq-plat${p.disponible ? '' : ' est-epuise'}${p.platDuJour ? ' est-du-jour' : ''}${
+                    scene && a.photos ? ' est-eclairable' : ''
+                  }`}
                 >
-                  {p.photo && <img className="mq-photo" src={p.photo} alt={p.nom} loading="lazy" decoding="async" />}
+                  {image && (
+                    <img className={`mq-photo${p.photo ? '' : ' mq-photo-3d'}`} src={image} alt={p.nom} loading="lazy" decoding="async" />
+                  )}
                   <div className="mq-plat-corps">
                     {(p.platDuJour || !p.disponible) && (
                       <div className="mq-badges">
@@ -175,14 +207,23 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
                       </div>
                     )}
                     <div className="mq-plat-ligne">
-                      <h3 className="mq-plat-nom">{p.nom}</h3>
+                      <h3 className="mq-plat-nom">
+                        {scene && a.photos ? (
+                          <button type="button" className="mq-eclairer" onClick={() => eclairer(p.id)}>
+                            {p.nom}
+                          </button>
+                        ) : (
+                          p.nom
+                        )}
+                      </h3>
                       <span className="mq-pointilles" aria-hidden="true" />
                       <span className="mq-prix">{fcfa(p.prix)}</span>
                     </div>
                     {p.description && <p className="mq-plat-desc">{p.description}</p>}
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </section>
         ))}
@@ -190,6 +231,7 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
 
       <footer className="mq-pied">
         <p>Tous les prix sont en FCFA, mis à jour le {misAJour}</p>
+        {eclairables.some((p) => !p.photo) && <p>Images d’illustration créées en 3D</p>}
         <p>
           Menu créé avec <strong>{NOM_APPLI}</strong>
         </p>
@@ -197,6 +239,8 @@ export function MenuPublic({ menu, apparence, apercu = false }: Props) {
           Créer le menu de mon restaurant
         </a>
       </footer>
+
+      {eclaire && <SceneNuit plats={eclairables} depart={eclaire} onFermer={() => window.history.back()} />}
     </div>
   );
 }
